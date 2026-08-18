@@ -1,0 +1,597 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+
+    <meta name="viewport"
+        content="width=device-width, initial-scale=1.0">
+
+    <title>Smash Arena 30</title>
+
+    <link rel="stylesheet" href="style.css">
+</head>
+
+<body>
+
+    <!-- =========================================
+         SETUP SCREEN
+    ========================================== -->
+
+    <section id="setupScreen" class="screen setup-screen">
+
+        <div class="logo-ball">
+            🏸
+        </div>
+
+        <p class="small-title">
+            BADMINTON CHALLENGE
+        </p>
+
+        <h1>
+            SMASH <span>ARENA</span> 30
+        </h1>
+
+        <p class="tagline">
+            Two players. One court. First to 30!
+        </p>
+
+
+        <!-- PLAYER NAMES -->
+
+        <div class="players-container">
+
+            <div class="player-card player-one">
+
+                <div class="player-icon">
+                    🧑
+                </div>
+
+                <h2>
+                    PLAYER 1
+                </h2>
+
+                <input
+                    type="text"
+                    id="player1Input"
+                    placeholder="Enter player 1 name"
+                    maxlength="15"
+                >
+
+                <div class="controls-info">
+
+                    <span>
+                        <b>W</b>
+                        UP
+                    </span>
+
+                    <span>
+                        <b>S</b>
+                        DOWN
+                    </span>
+
+                    <span class="smash-key">
+                        <b>D</b>
+                        SMASH
+                    </span>
+
+                </div>
+
+            </div>
+
+
+            <div class="vs">
+                VS
+            </div>
+
+
+            <div class="player-card player-two">
+
+                <div class="player-icon">
+                    🧑
+                </div>
+
+                <h2>
+                    PLAYER 2
+                </h2>
+
+                <input
+                    type="text"
+                    id="player2Input"
+                    placeholder="Enter player 2 name"
+                    maxlength="15"
+                >
+
+                <div class="controls-info">
+
+                    <span>
+                        <b>↑</b>
+                        UP
+                    </span>
+
+                    <span>
+                        <b>↓</b>
+                        DOWN
+                    </span>
+
+                    <span class="smash-key">
+                        <b>ENTER</b>
+                        SMASH
+                    </span>
+
+                </div>
+
+            </div>
+
+        </div>
+
+
+        <!-- RULES -->
+
+<div class="rules-box">
+
+    <h3>
+        📖 HOW TO PLAY
+    </h3>
+
+    <div class="rules-grid">
+
+        <div>
+            🎮
+            <span>
+                <strong>Player 1:</strong>
+                Press <b>W</b> to move up and
+                <b>S</b> to move down.
+            </span>
+        </div>
+
+        <div>
+            🎮
+            <span>
+                <strong>Player 2:</strong>
+                Press <b>↑</b> to move up and
+                <b>↓</b> to move down.
+            </span>
+        </div>
+
+        <div>
+            💥
+            <span>
+                <strong>Smash:</strong>
+                Player 1 uses <b>D</b>.
+                Player 2 uses <b>ENTER</b>.
+            </span>
+        </div>
+
+        <div>
+            🏸
+            <span>
+                Move your player vertically and hit
+                the shuttle back across the net.
+            </span>
+        </div>
+
+        <div>
+            ⭐
+            <span>
+                If your opponent misses the shuttle,
+                you receive <strong>1 point</strong>.
+            </span>
+        </div>
+
+        <div>
+            🏆
+            <span>
+                The first player to reach
+                <strong>30 points</strong> wins.
+            </span>
+        </div>
+
+        <div>
+            🤝
+            <span>
+                If the 2-minute timer ends with
+                equal scores, the match is a <strong>draw</strong>.
+            </span>
+        </div>
+
+        <div>
+            ⚡
+            <span>
+                Both players can move and play
+                at the same time. Play fair!
+            </span>
+        </div>
+
+    </div>
+
+</div>
+
+
+        <button
+            id="startButton"
+            class="main-button"
+        >
+            🏸 START MATCH
+        </button>
+
+        <button
+            id="viewScoreboardSetup"
+            class="secondary-button"
+        >
+            📊 PREVIOUS MATCHES
+        </button>
+
+
+        <p class="footer-text">
+            Have fun & play fair! 🌸
+        </p>
+
+    </section>
+
+
+    <!-- =========================================
+         GAME SCREEN
+    ========================================== -->
+
+    <section
+        id="gameScreen"
+        class="screen game-screen hidden"
+    >
+
+        <!-- TOP BAR -->
+
+        <div class="game-topbar">
+
+            <div class="game-title">
+                🏸 SMASH ARENA 30
+            </div>
+
+            <div class="game-timer">
+                ⏱️
+                <span id="timer">
+                    02:00
+                </span>
+            </div>
+
+            <button
+                id="pauseButton"
+                class="pause-button"
+            >
+                ⏸ PAUSE
+            </button>
+
+        </div>
+
+
+        <!-- SCOREBOARD -->
+
+        <div class="live-scoreboard">
+
+            <div class="live-player">
+
+                <span id="player1Display">
+                    Player 1
+                </span>
+
+                <strong id="score1">
+                    0
+                </strong>
+
+            </div>
+
+
+            <div class="live-vs">
+                VS
+            </div>
+
+
+            <div class="live-player">
+
+                <strong id="score2">
+                    0
+                </strong>
+
+                <span id="player2Display">
+                    Player 2
+                </span>
+
+            </div>
+
+        </div>
+
+
+        <!-- COURT -->
+
+        <div class="court-wrapper">
+
+            <canvas
+                id="gameCanvas"
+                width="900"
+                height="500"
+            ></canvas>
+
+            <div
+                id="gameMessage"
+                class="game-message"
+            >
+                PLAY!
+            </div>
+
+
+            <!-- PAUSE -->
+
+            <div
+                id="pauseOverlay"
+                class="pause-overlay hidden"
+            >
+
+                <div class="pause-card">
+
+                    <div class="pause-icon">
+                        ⏸️
+                    </div>
+
+                    <h2>
+                        GAME PAUSED
+                    </h2>
+
+                    <button
+                        id="resumeButton"
+                        class="main-button"
+                    >
+                        ▶ RESUME
+                    </button>
+
+                </div>
+
+            </div>
+
+        </div>
+
+
+        <!-- CONTROLS -->
+
+        <div class="game-controls">
+
+            <div class="control-card blue-control">
+
+                <div class="mini-human blue-human">
+                    🧑
+                </div>
+
+                <div>
+
+                    <strong id="controlName1">
+                        Player 1
+                    </strong>
+
+                    <p>
+                        <b>W</b> / <b>S</b>
+                        Move
+                        &nbsp; • &nbsp;
+                        <b>D</b> Smash
+                    </p>
+
+                </div>
+
+            </div>
+
+
+            <div class="control-card purple-control">
+
+                <div class="mini-human purple-human">
+                    🧑
+                </div>
+
+                <div>
+
+                    <strong id="controlName2">
+                        Player 2
+                    </strong>
+
+                    <p>
+                        <b>↑</b> / <b>↓</b>
+                        Move
+                        &nbsp; • &nbsp;
+                        <b>ENTER</b> Smash
+                    </p>
+
+                </div>
+
+            </div>
+
+        </div>
+
+
+        <div class="game-buttons">
+
+            <button
+                id="restartButton"
+                class="small-button"
+            >
+                🔄 RESTART
+            </button>
+
+            <button
+                id="setupButton"
+                class="small-button"
+            >
+                🏠 NEW PLAYERS
+            </button>
+
+        </div>
+
+    </section>
+
+
+    <!-- =========================================
+         RESULT SCREEN
+    ========================================== -->
+
+    <section
+        id="resultScreen"
+        class="screen result-screen hidden"
+    >
+
+        <div class="trophy">
+            🏆
+        </div>
+
+        <p class="small-title">
+            MATCH FINISHED
+        </p>
+
+        <h1 id="resultTitle">
+            PLAYER 1 WINS!
+        </h1>
+
+        <p id="resultSubtitle">
+            What a fantastic game!
+        </p>
+
+
+        <div class="final-score">
+
+            <div class="final-player">
+
+                <span id="resultPlayer1">
+                    Player 1
+                </span>
+
+                <strong id="resultScore1">
+                    30
+                </strong>
+
+            </div>
+
+
+            <div class="final-vs">
+                VS
+            </div>
+
+
+            <div class="final-player">
+
+                <span id="resultPlayer2">
+                    Player 2
+                </span>
+
+                <strong id="resultScore2">
+                    20
+                </strong>
+
+            </div>
+
+        </div>
+
+
+        <div class="result-buttons">
+
+            <button
+                id="scoreboardButton"
+                class="main-button"
+            >
+                📊 VIEW SCOREBOARD
+            </button>
+
+            <button
+                id="playAgainButton"
+                class="secondary-button"
+            >
+                🔄 PLAY AGAIN
+            </button>
+
+        </div>
+
+    </section>
+
+
+    <!-- =========================================
+         SCOREBOARD SCREEN
+    ========================================== -->
+
+    <section
+        id="scoreboardScreen"
+        class="screen scoreboard-screen hidden"
+    >
+
+        <div class="scoreboard-header">
+
+            <div class="scoreboard-icon">
+                🏸
+            </div>
+
+            <p class="small-title">
+                MATCH HISTORY
+            </p>
+
+            <h1>
+                SCOREBOARD
+            </h1>
+
+            <span>
+                Previous badminton battles
+            </span>
+
+        </div>
+
+
+        <div class="history-card">
+
+            <div class="history-heading">
+
+                <strong>
+                    🏆 PREVIOUS MATCHES
+                </strong>
+
+                <span id="matchCount">
+                    0 Matches
+                </span>
+
+            </div>
+
+
+            <div
+                id="matchHistory"
+                class="match-history"
+            >
+
+            </div>
+
+        </div>
+
+
+        <div class="scoreboard-buttons">
+
+            <button
+                id="newMatchFromScoreboard"
+                class="main-button"
+            >
+                ➕ NEW MATCH
+            </button>
+
+            <button
+                id="clearHistoryButton"
+                class="clear-button"
+            >
+                🗑 CLEAR HISTORY
+            </button>
+
+        </div>
+
+
+        <p class="footer-text">
+            Your matches are saved on this browser.
+        </p>
+
+    </section>
+
+
+    <!-- JAVASCRIPT -->
+
+    <script src="script.js"></script>
+
+</body>
+
+</html>
